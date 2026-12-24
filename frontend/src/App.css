@@ -1,0 +1,652 @@
+/* --------------------------------------------------
+   GLOBAL
+-------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: #07111f;
+  color: #f8fafc;
+}
+
+
+/* --------------------------------------------------
+   NAVBAR
+-------------------------------------------------- */
+
+.navbar {
+  width: 100%;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e293b;
+  background: #091525;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.brand span {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.nav-status {
+  color: #4ade80;
+  font-size: 13px;
+}
+
+
+/* --------------------------------------------------
+   MAIN CONTAINER
+-------------------------------------------------- */
+
+.main-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 25px;
+}
+
+
+/* --------------------------------------------------
+   HERO
+-------------------------------------------------- */
+
+.hero {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #13294b;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 20px 0;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: #60a5fa;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* --------------------------------------------------
+   INPUT GRID
+-------------------------------------------------- */
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.input-card {
+  background: #0f1d31;
+  border: 1px solid #24354e;
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.card-heading h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.card-heading p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.step-number {
+  font-size: 25px;
+  font-weight: bold;
+  color: #3b82f6;
+}
+
+
+/* --------------------------------------------------
+   UPLOAD
+-------------------------------------------------- */
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  border: 2px dashed #334155;
+  border-radius: 15px;
+  background: #0b1728;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 20px;
+  text-align: center;
+}
+
+.upload-area:hover {
+  border-color: #3b82f6;
+  background: #10213a;
+}
+
+.upload-icon {
+  font-size: 40px;
+  color: #60a5fa;
+  margin-bottom: 15px;
+}
+
+.upload-area h3 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.upload-area p {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.upload-area input {
+  display: none;
+}
+
+
+/* --------------------------------------------------
+   TEXTAREA
+-------------------------------------------------- */
+
+.job-input {
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  padding: 18px;
+  background: #0b1728;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.job-input:focus {
+  border-color: #3b82f6;
+}
+
+.job-input::placeholder {
+  color: #64748b;
+}
+
+
+/* --------------------------------------------------
+   FILE INFO
+-------------------------------------------------- */
+
+.file-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  font-size: 10px;
+  color: #64748b;
+}
+
+
+/* --------------------------------------------------
+   BUTTONS
+-------------------------------------------------- */
+
+.action-section {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.analyze-button {
+  padding: 16px 35px;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.analyze-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.analyze-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reset-button {
+  padding: 16px 25px;
+  background: #17253a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+
+/* --------------------------------------------------
+   ERROR
+-------------------------------------------------- */
+
+.error-message {
+  background: #3b1720;
+  border: 1px solid #7f1d1d;
+  padding: 15px;
+  border-radius: 10px;
+  color: #fca5a5;
+  margin-bottom: 25px;
+}
+
+
+/* --------------------------------------------------
+   RESULTS
+-------------------------------------------------- */
+
+.results-section {
+  margin-top: 60px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.results-header h2 {
+  font-size: 30px;
+  margin: 15px 0 10px;
+}
+
+.results-header p {
+  color: #94a3b8;
+}
+
+.match-level {
+  padding: 12px 18px;
+  background: #123b2a;
+  color: #4ade80;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+
+/* --------------------------------------------------
+   SCORE CARD
+-------------------------------------------------- */
+
+.score-card {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 35px;
+  background: #0f1d31;
+  border: 1px solid #24354e;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.score-circle {
+  width: 190px;
+  height: 190px;
+  min-width: 190px;
+  border-radius: 50%;
+  border: 10px solid #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #10213a;
+}
+
+.score-circle h1 {
+  font-size: 40px;
+  text-align: center;
+  margin: 0;
+}
+
+.score-circle span {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.score-details h3 {
+  font-size: 23px;
+}
+
+.score-details p {
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+.score-metrics {
+  display: flex;
+  gap: 35px;
+  margin-top: 25px;
+}
+
+.score-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.score-metrics span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.score-metrics strong {
+  font-size: 22px;
+  color: #60a5fa;
+}
+
+
+/* --------------------------------------------------
+   SKILLS
+-------------------------------------------------- */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.skill-card {
+  background: #0f1d31;
+  border: 1px solid #24354e;
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.skill-card h3 {
+  font-size: 19px;
+}
+
+.skill-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.skill-tags span {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.matched-tag {
+  background: #123b2a;
+  color: #4ade80;
+}
+
+.missing-tag {
+  background: #3b1720;
+  color: #fca5a5;
+}
+
+
+/* --------------------------------------------------
+   RECOMMENDATIONS
+-------------------------------------------------- */
+
+.recommendations-card {
+  background: #0f1d31;
+  border: 1px solid #24354e;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.recommendations-card h3 {
+  font-size: 20px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.recommendation-item span {
+  color: #60a5fa;
+}
+
+.recommendation-item p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+
+/* --------------------------------------------------
+   SUMMARY
+-------------------------------------------------- */
+
+.summary-card {
+  background: #0f1d31;
+  border: 1px solid #24354e;
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.summary-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-grid span {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.summary-grid strong {
+  font-size: 24px;
+  color: #60a5fa;
+}
+
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
+.footer {
+  border-top: 1px solid #1e293b;
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.footer span {
+  display: block;
+  margin-top: 8px;
+}
+
+
+/* --------------------------------------------------
+   RESPONSIVE DESIGN
+-------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+  .analysis-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .score-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .score-metrics {
+    justify-content: center;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .brand h2 {
+    font-size: 17px;
+  }
+
+  .brand span {
+    font-size: 9px;
+  }
+
+  .nav-status {
+    font-size: 10px;
+  }
+
+  .main-container {
+    padding: 35px 15px;
+  }
+
+  .hero {
+    margin-bottom: 35px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .input-card {
+    padding: 18px;
+  }
+
+  .action-section {
+    flex-direction: column;
+  }
+
+  .analyze-button,
+  .reset-button {
+    width: 100%;
+  }
+
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .score-card {
+    padding: 25px 15px;
+  }
+
+  .score-circle {
+    width: 160px;
+    height: 160px;
+    min-width: 160px;
+  }
+
+  .score-circle h1 {
+    font-size: 32px;
+  }
+
+  .score-metrics {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}

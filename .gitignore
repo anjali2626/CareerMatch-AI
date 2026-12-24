@@ -1,0 +1,23 @@
+# Python virtual environment
+backend/venv/
+
+# Python cache
+backend/__pycache__/
+*.pyc
+
+# Node modules
+frontend/node_modules/
+
+# Production build
+frontend/dist/
+
+# Environment variables
+.env
+.env.*
+
+# Uploaded CV files
+uploads/
+
+# Operating system files
+.DS_Store
+Thumbs.db
