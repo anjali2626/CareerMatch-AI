@@ -15,6 +15,9 @@ frontend/dist/
 .env
 .env.*
 
+# Allow frontend production configuration
+!frontend/.env.production
+
 # Uploaded CV files
 uploads/
 
